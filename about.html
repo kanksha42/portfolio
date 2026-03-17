@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Kanksha Mhatre</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0f0e0d;
+      --cream: #f5f0e8;
+      --blush: #e8c4b8;
+      --terracotta: #c4614a;
+      --sage: #7a9e8e;
+      --gold: #c9a84c;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(245,240,232,0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(196,97,74,0.15);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900;
+      color: var(--terracotta); letter-spacing: -0.02em; text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; text-decoration: none; color: var(--ink);
+      position: relative; padding-bottom: 3px; transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px; background: var(--terracotta); transition: width 0.3s;
+    }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-links a:hover, .nav-links a.active { color: var(--terracotta); }
+
+    /* PAGE HEADER */
+    .page-header {
+      padding: 9rem 4rem 4rem;
+      background: var(--ink); color: white;
+      position: relative; overflow: hidden;
+    }
+    .page-header::before {
+      content: 'ABOUT';
+      position: absolute; right: 3rem; top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Playfair Display', serif; font-size: 12rem; font-weight: 900;
+      color: rgba(255,255,255,0.03); pointer-events: none; letter-spacing: -0.04em;
+    }
+    .page-header .eyebrow {
+      font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--terracotta); margin-bottom: 0.8rem;
+    }
+    .page-header h1 {
+      font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900; line-height: 1.1;
+    }
+    .page-header h1 em { color: var(--gold); font-style: italic; }
+
+    /* MAIN CONTENT */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1.6fr;
+      gap: 0; max-width: 1200px; margin: 0 auto;
+      padding: 5rem 4rem;
+    }
+
+    /* SIDEBAR */
+    .sidebar { padding-right: 4rem; }
+    .profile-card {
+      background: white; border-radius: 4px; padding: 2rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+      margin-bottom: 2rem; text-align: center;
+    }
+    .profile-img {
+      width: 140px; height: 140px; border-radius: 50%;
+      object-fit: cover; border: 4px solid var(--blush); margin-bottom: 1rem;
+    }
+    .profile-card h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.2rem;
+    }
+    .profile-card .role { font-size: 0.82rem; color: var(--terracotta); font-weight: 500; }
+
+    .info-block {
+      background: white; border-radius: 4px; padding: 1.5rem 2rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.07); margin-bottom: 1.5rem;
+    }
+    .info-block h4 {
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--terracotta); margin-bottom: 1rem; font-weight: 500;
+    }
+    .info-row {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding: 0.6rem 0; border-bottom: 1px solid rgba(0,0,0,0.05);
+      font-size: 0.85rem;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-row .key { color: #888; font-weight: 400; }
+    .info-row .val { font-weight: 500; text-align: right; max-width: 60%; }
+
+    /* MAIN PANEL */
+    .main-panel {}
+    .section-block { margin-bottom: 3.5rem; }
+    .section-block h2 {
+      font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900;
+      margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.8rem;
+    }
+    .section-block h2::before {
+      content: ''; display: block; width: 3rem; height: 2px; background: var(--terracotta);
+    }
+    .section-block .subtitle {
+      font-size: 0.8rem; color: #888; letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 1.5rem; padding-left: 3.8rem;
+    }
+
+    /* EDUCATION TIMELINE */
+    .timeline { padding-left: 1rem; }
+    .timeline-item {
+      position: relative; padding: 1.5rem 1.5rem 1.5rem 2rem;
+      margin-bottom: 1rem;
+      background: white; border-radius: 4px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+      border-left: 3px solid var(--terracotta);
+    }
+    .timeline-item .year {
+      font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--terracotta); font-weight: 500; margin-bottom: 0.3rem;
+    }
+    .timeline-item h4 {
+      font-family: 'Playfair Display', serif; font-size: 1.05rem; margin-bottom: 0.2rem;
+    }
+    .timeline-item p { font-size: 0.85rem; color: #666; line-height: 1.6; }
+    .timeline-item .badge {
+      display: inline-block; margin-top: 0.5rem;
+      background: var(--blush); color: var(--terracotta);
+      font-size: 0.72rem; font-weight: 600; padding: 0.2rem 0.7rem;
+      border-radius: 50px; letter-spacing: 0.05em;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+    .skill-group {
+      background: white; border-radius: 4px; padding: 1.5rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    }
+    .skill-group h5 {
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--terracotta); margin-bottom: 1rem; font-weight: 500;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .skill-tag {
+      font-size: 0.78rem; padding: 0.3rem 0.75rem; border-radius: 3px;
+      border: 1px solid rgba(0,0,0,0.1); background: var(--cream); color: var(--ink);
+      font-weight: 400;
+    }
+    .skill-tag.highlight { background: var(--terracotta); color: white; border-color: var(--terracotta); }
+
+    /* CERTIFIED */
+    .cert-list { display: flex; flex-direction: column; gap: 0.8rem; }
+    .cert-item {
+      display: flex; align-items: center; gap: 1rem;
+      background: white; border-radius: 4px; padding: 1rem 1.5rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    }
+    .cert-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--blush); display: flex; align-items: center;
+      justify-content: center; font-size: 1rem; flex-shrink: 0;
+    }
+    .cert-item span { font-size: 0.9rem; font-weight: 500; }
+
+    footer {
+      background: var(--ink); color: rgba(255,255,255,0.5);
+      text-align: center; padding: 1.5rem; font-size: 0.8rem;
+    }
+    footer a { color: var(--terracotta); text-decoration: none; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .section-block { animation: fadeUp 0.6s ease forwards; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">KM</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="eyebrow">Get to know me</div>
+  <h1>About <em>Kanksha</em></h1>
+</div>
+
+<div class="about-grid">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="profile-card">
+      <img src="images/image1.png" alt="Kanksha Mhatre" class="profile-img">
+      <h3>Kanksha Mhatre</h3>
+      <p class="role">Computer Engineering Student</p>
+    </div>
+
+    <div class="info-block">
+      <h4>Quick Info</h4>
+      <div class="info-row">
+        <span class="key">Branch</span>
+        <span class="val">Computer Engineering</span>
+      </div>
+      <div class="info-row">
+        <span class="key">College</span>
+        <span class="val">K J Somaiya Polytechnic</span>
+      </div>
+      <div class="info-row">
+        <span class="key">Year</span>
+        <span class="val">First Year Diploma</span>
+      </div>
+      <div class="info-row">
+        <span class="key">Duration</span>
+        <span class="val">2023 – 2026</span>
+      </div>
+      <div class="info-row">
+        <span class="key">Location</span>
+        <span class="val">Kalyan, Maharashtra</span>
+      </div>
+    </div>
+
+    <div class="info-block">
+      <h4>Languages</h4>
+      <div class="info-row"><span class="key">English</span><span class="val">Fluent</span></div>
+      <div class="info-row"><span class="key">Hindi</span><span class="val">Fluent</span></div>
+      <div class="info-row"><span class="key">Marathi</span><span class="val">Native</span></div>
+    </div>
+  </div>
+
+  <!-- MAIN PANEL -->
+  <div class="main-panel">
+
+    <div class="section-block">
+      <h2>Education</h2>
+      <div class="subtitle">Academic Background</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="year">2023 – 2026 (Current)</div>
+          <h4>First Year Diploma — Computer Engineering</h4>
+          <p>K J Somaiya Polytechnic, Mumbai</p>
+          <span class="badge">Pursuing</span>
+        </div>
+        <div class="timeline-item">
+          <div class="year">2023</div>
+          <h4>SSC Board — Holy Cross Convent School</h4>
+          <p>Karnik Road, Kalyan-West</p>
+          <span class="badge">92%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h2>Skills</h2>
+      <div class="subtitle">Technical & Soft Skills</div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h5>Tech Stack</h5>
+          <div class="skill-tags">
+            <span class="skill-tag highlight">MERN Stack</span>
+            <span class="skill-tag highlight">Python</span>
+            <span class="skill-tag">HTML & CSS</span>
+            <span class="skill-tag">Tailwind CSS</span>
+            <span class="skill-tag">AI & ML</span>
+            <span class="skill-tag">Scikit-learn</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">C / C++</span>
+            <span class="skill-tag">Figma</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h5>Office & Productivity</h5>
+          <div class="skill-tags">
+            <span class="skill-tag">MS PowerPoint</span>
+            <span class="skill-tag">MS Word</span>
+            <span class="skill-tag">MS Excel</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h5>Soft Skills</h5>
+          <div class="skill-tags">
+            <span class="skill-tag">Time Management</span>
+            <span class="skill-tag">Logical Analysis</span>
+            <span class="skill-tag">Decision Making</span>
+            <span class="skill-tag">Adaptability</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h5>Languages</h5>
+          <div class="skill-tags">
+            <span class="skill-tag">English</span>
+            <span class="skill-tag">Hindi</span>
+            <span class="skill-tag">Marathi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h2>Certified Courses</h2>
+      <div class="subtitle">Ongoing & Completed</div>
+      <div class="cert-list">
+        <div class="cert-item">
+          <div class="cert-icon">💻</div>
+          <span>Web Development (Learning)</span>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon">📊</div>
+          <span>Advanced Excel Skills</span>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon">📱</div>
+          <span>Digital Marketing</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <p>© 2024 Kanksha Mhatre &nbsp;·&nbsp; <a href="contact.html">Get in touch</a></p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Kanksha Mhatre</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0f0e0d;
+      --cream: #f5f0e8;
+      --blush: #e8c4b8;
+      --terracotta: #c4614a;
+      --sage: #7a9e8e;
+      --gold: #c9a84c;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(245,240,232,0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(196,97,74,0.15);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900;
+      color: var(--terracotta); letter-spacing: -0.02em; text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; text-decoration: none; color: var(--ink);
+      position: relative; padding-bottom: 3px; transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px; background: var(--terracotta); transition: width 0.3s;
+    }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-links a:hover, .nav-links a.active { color: var(--terracotta); }
+
+    /* SPLIT LAYOUT */
+    .contact-layout {
+      display: grid; grid-template-columns: 1fr 1.2fr;
+      min-height: 100vh;
+    }
+
+    /* LEFT PANEL */
+    .contact-left {
+      background: var(--ink); color: white;
+      padding: 9rem 4rem 4rem;
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .contact-left::before {
+      content: '';
+      position: absolute; bottom: -10%; left: -20%;
+      width: 70%; height: 70%;
+      background: radial-gradient(circle, rgba(196,97,74,0.2) 0%, transparent 70%);
+    }
+    .contact-left .eyebrow {
+      font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--terracotta); margin-bottom: 1rem;
+    }
+    .contact-left h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 900; line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .contact-left h1 em { color: var(--gold); font-style: italic; }
+    .contact-left p {
+      font-size: 0.95rem; line-height: 1.8; color: rgba(255,255,255,0.65);
+      max-width: 400px; margin-bottom: 3rem;
+    }
+
+    .contact-info-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-info-item {
+      display: flex; align-items: flex-start; gap: 1.2rem;
+    }
+    .contact-icon {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(196,97,74,0.2); display: flex; align-items: center;
+      justify-content: center; font-size: 1.1rem; flex-shrink: 0;
+      border: 1px solid rgba(196,97,74,0.3);
+    }
+    .contact-info-item .info-text {}
+    .contact-info-item .info-label {
+      font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--terracotta); font-weight: 500; margin-bottom: 0.2rem;
+    }
+    .contact-info-item .info-val {
+      font-size: 0.95rem; color: white; font-weight: 400;
+    }
+    .contact-info-item .info-val a {
+      color: white; text-decoration: none; transition: color 0.2s;
+    }
+    .contact-info-item .info-val a:hover { color: var(--gold); }
+
+    /* DECORATIVE LINE */
+    .divider-line {
+      width: 3rem; height: 1px; background: rgba(196,97,74,0.4);
+      margin: 2.5rem 0;
+    }
+
+    .social-links { display: flex; gap: 0.8rem; }
+    .social-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      display: flex; align-items: center; justify-content: center;
+      color: white; text-decoration: none; font-size: 0.9rem;
+      transition: all 0.3s;
+    }
+    .social-btn:hover { background: var(--terracotta); border-color: var(--terracotta); }
+
+    /* RIGHT PANEL — FORM */
+    .contact-right {
+      padding: 9rem 4rem 4rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .form-header { margin-bottom: 2.5rem; }
+    .form-header h2 {
+      font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900;
+      margin-bottom: 0.4rem;
+    }
+    .form-header p { font-size: 0.88rem; color: #888; }
+
+    .form-group { margin-bottom: 1.4rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    label {
+      display: block; font-size: 0.7rem; letter-spacing: 0.15em;
+      text-transform: uppercase; font-weight: 500; color: #555;
+      margin-bottom: 0.5rem;
+    }
+    input, textarea, select {
+      width: 100%; padding: 0.85rem 1rem;
+      border: 1.5px solid rgba(0,0,0,0.12); border-radius: 3px;
+      background: white; font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; color: var(--ink);
+      transition: border-color 0.3s, box-shadow 0.3s;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px rgba(196,97,74,0.1);
+    }
+    textarea { resize: vertical; min-height: 130px; }
+
+    .submit-btn {
+      width: 100%; padding: 1rem;
+      background: var(--terracotta); color: white;
+      border: none; border-radius: 3px; font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      margin-top: 0.5rem;
+    }
+    .submit-btn:hover { background: #b0513b; transform: translateY(-1px); }
+    .submit-btn:active { transform: translateY(0); }
+
+    /* SUCCESS MESSAGE */
+    .success-msg {
+      display: none; margin-top: 1rem; padding: 1rem 1.2rem;
+      background: rgba(122,158,142,0.15); border: 1px solid var(--sage);
+      border-radius: 3px; font-size: 0.88rem; color: var(--sage);
+      text-align: center;
+    }
+
+    /* MAP PLACEHOLDER */
+    .location-card {
+      margin-top: 3rem; background: white; border-radius: 4px;
+      padding: 1.5rem; box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      display: flex; gap: 1rem; align-items: center;
+    }
+    .location-icon {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--blush); display: flex; align-items: center;
+      justify-content: center; font-size: 1.3rem; flex-shrink: 0;
+    }
+    .location-card h4 {
+      font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: 0.2rem;
+    }
+    .location-card p { font-size: 0.82rem; color: #888; }
+
+    footer {
+      background: var(--ink); color: rgba(255,255,255,0.5);
+      text-align: center; padding: 1.5rem; font-size: 0.8rem;
+    }
+    footer a { color: var(--terracotta); text-decoration: none; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .contact-left > * { animation: fadeUp 0.6s ease forwards; opacity: 0; }
+    .eyebrow { animation-delay: 0.1s; }
+    h1 { animation-delay: 0.2s; }
+    p { animation-delay: 0.3s; }
+    .contact-info-list { animation-delay: 0.4s; }
+
+    @media (max-width: 900px) {
+      .contact-layout { grid-template-columns: 1fr; }
+      nav { padding: 1rem 1.5rem; }
+      .contact-left, .contact-right { padding: 7rem 1.5rem 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">KM</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="contact-layout">
+
+  <!-- LEFT PANEL -->
+  <div class="contact-left">
+    <div class="eyebrow">Let's Connect</div>
+    <h1>Get In <em>Touch</em></h1>
+    <p>Feel free to reach out for collaborations, college projects, or just a friendly hello. I'd love to connect!</p>
+
+    <div class="contact-info-list">
+      <div class="contact-info-item">
+        <div class="contact-icon">✉️</div>
+        <div class="info-text">
+          <div class="info-label">Email Address</div>
+          <div class="info-val">
+            <a href="mailto:Kankshamhatre96443@gmail.com">Kankshamhatre96443@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <div class="contact-icon">📞</div>
+        <div class="info-text">
+          <div class="info-label">Phone Number</div>
+          <div class="info-val">
+            <a href="tel:+919773403142">+91 97734 03142</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <div class="contact-icon">🏫</div>
+        <div class="info-text">
+          <div class="info-label">College</div>
+          <div class="info-val">K J Somaiya Polytechnic, Mumbai</div>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <div class="contact-icon">📍</div>
+        <div class="info-text">
+          <div class="info-label">Address</div>
+          <div class="info-val">202-B, Yamuna Mansarovar Park,<br>Opp. Gauripada Talav, Kalyan</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider-line"></div>
+
+    <div class="social-links">
+      <a href="mailto:Kankshamhatre96443@gmail.com" class="social-btn" title="Email">✉</a>
+      <a href="tel:+919773403142" class="social-btn" title="Call">📞</a>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="contact-right">
+    <div class="form-header">
+      <h2>Send a Message</h2>
+      <p>Fill in the form below and I'll get back to you as soon as possible.</p>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="fname">First Name</label>
+        <input type="text" id="fname" placeholder="Your first name">
+      </div>
+      <div class="form-group">
+        <label for="lname">Last Name</label>
+        <input type="text" id="lname" placeholder="Your last name">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" placeholder="your@email.com">
+    </div>
+
+    <div class="form-group">
+      <label for="subject">Subject</label>
+      <input type="text" id="subject" placeholder="What's this about?">
+    </div>
+
+    <div class="form-group">
+      <label for="message">Message</label>
+      <textarea id="message" placeholder="Write your message here..."></textarea>
+    </div>
+
+    <button class="submit-btn" onclick="sendMessage()">Send Message →</button>
+    <div class="success-msg" id="successMsg">
+      ✓ Thank you! Your message has been sent. I'll be in touch soon.
+    </div>
+
+    <div class="location-card">
+      <div class="location-icon">📌</div>
+      <div>
+        <h4>Kalyan, Maharashtra</h4>
+        <p>India · Available for remote collaboration</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2024 Kanksha Mhatre &nbsp;·&nbsp; <a href="mailto:Kankshamhatre96443@gmail.com">Kankshamhatre96443@gmail.com</a> &nbsp;·&nbsp; +91 97734 03142</p>
+</footer>
+
+<script>
+  function sendMessage() {
+    const name = document.getElementById('fname').value;
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
+    if (!name || !email || !message) {
+      alert('Please fill in your name, email, and message.');
+      return;
+    }
+    document.getElementById('successMsg').style.display = 'block';
+    document.getElementById('fname').value = '';
+    document.getElementById('lname').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('subject').value = '';
+    document.getElementById('message').value = '';
+    setTimeout(() => {
+      document.getElementById('successMsg').style.display = 'none';
+    }, 5000);
+  }
+</script>
+
+</body>
+</html>

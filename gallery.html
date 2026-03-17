@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | Kanksha Mhatre</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0f0e0d;
+      --cream: #f5f0e8;
+      --blush: #e8c4b8;
+      --terracotta: #c4614a;
+      --sage: #7a9e8e;
+      --gold: #c9a84c;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(245,240,232,0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(196,97,74,0.15);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900;
+      color: var(--terracotta); letter-spacing: -0.02em; text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; text-decoration: none; color: var(--ink);
+      position: relative; padding-bottom: 3px; transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px; background: var(--terracotta); transition: width 0.3s;
+    }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-links a:hover, .nav-links a.active { color: var(--terracotta); }
+
+    .page-header {
+      padding: 9rem 4rem 4rem; background: var(--ink); color: white;
+      position: relative; overflow: hidden;
+    }
+    .page-header::before {
+      content: 'GALLERY';
+      position: absolute; right: 3rem; top: 50%; transform: translateY(-50%);
+      font-family: 'Playfair Display', serif; font-size: 10rem; font-weight: 900;
+      color: rgba(255,255,255,0.03); pointer-events: none; letter-spacing: -0.04em;
+    }
+    .page-header .eyebrow {
+      font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--terracotta); margin-bottom: 0.8rem;
+    }
+    .page-header h1 {
+      font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900; line-height: 1.1;
+    }
+    .page-header h1 em { color: var(--gold); font-style: italic; }
+
+    /* FILTER TABS */
+    .filter-bar {
+      padding: 2rem 4rem 0;
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 0.5rem 1.4rem; border-radius: 50px;
+      border: 1.5px solid rgba(0,0,0,0.15);
+      background: transparent; font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase; cursor: pointer; transition: all 0.3s;
+      color: var(--ink);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--terracotta); border-color: var(--terracotta); color: white;
+    }
+
+    /* MASONRY GALLERY */
+    .gallery-container {
+      padding: 3rem 4rem 5rem;
+      columns: 3; column-gap: 1.2rem;
+    }
+    .gallery-item {
+      break-inside: avoid; margin-bottom: 1.2rem;
+      position: relative; overflow: hidden; border-radius: 4px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .gallery-item:hover { transform: scale(1.01); }
+    .gallery-item img {
+      width: 100%; display: block;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(15,14,13,0.85) 0%, transparent 50%);
+      opacity: 0; transition: opacity 0.3s; display: flex;
+      align-items: flex-end; padding: 1.2rem;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay-text { color: white; }
+    .gallery-overlay-text .tag {
+      font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500; margin-bottom: 0.2rem;
+    }
+    .gallery-overlay-text p { font-size: 0.85rem; font-weight: 400; }
+
+    /* FEATURED STRIP */
+    .featured-strip {
+      background: var(--ink); padding: 4rem;
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0;
+    }
+    .featured-cell {
+      position: relative; overflow: hidden; aspect-ratio: 1;
+    }
+    .featured-cell img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s; filter: brightness(0.7);
+    }
+    .featured-cell:hover img { transform: scale(1.08); filter: brightness(0.9); }
+    .featured-cell-label {
+      position: absolute; bottom: 1.2rem; left: 1.2rem;
+      font-family: 'Playfair Display', serif; font-size: 1.1rem;
+      font-weight: 700; color: white;
+    }
+    .featured-cell-label .sub {
+      display: block; font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500; margin-bottom: 0.2rem;
+    }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(10,9,8,0.95); backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 80vw; max-height: 85vh; object-fit: contain;
+      border-radius: 4px; box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    }
+    .lightbox-close {
+      position: absolute; top: 2rem; right: 2.5rem;
+      font-size: 2rem; color: white; cursor: pointer;
+      background: none; border: none; font-family: 'DM Sans', sans-serif;
+      opacity: 0.7; transition: opacity 0.2s;
+    }
+    .lightbox-close:hover { opacity: 1; }
+    .lb-prev, .lb-next {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(255,255,255,0.1); border: none; color: white;
+      font-size: 1.5rem; padding: 1rem 1.3rem; cursor: pointer;
+      border-radius: 3px; transition: background 0.2s;
+    }
+    .lb-prev { left: 1.5rem; }
+    .lb-next { right: 1.5rem; }
+    .lb-prev:hover, .lb-next:hover { background: rgba(255,255,255,0.2); }
+
+    footer {
+      background: var(--ink); color: rgba(255,255,255,0.5);
+      text-align: center; padding: 1.5rem; font-size: 0.8rem;
+    }
+    footer a { color: var(--terracotta); text-decoration: none; }
+
+    @media (max-width: 900px) {
+      .gallery-container { columns: 2; }
+      .featured-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">KM</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="gallery.html" class="active">Gallery</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="eyebrow">Visual Showcase</div>
+  <h1>My <em>Gallery</em></h1>
+</div>
+
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterGallery('all', this)">All</button>
+  <button class="filter-btn" onclick="filterGallery('skills', this)">Skills & Tools</button>
+  <button class="filter-btn" onclick="filterGallery('activities', this)">Activities</button>
+  <button class="filter-btn" onclick="filterGallery('achievements', this)">Achievements</button>
+</div>
+
+<div class="gallery-container" id="gallery">
+
+  <div class="gallery-item" data-category="skills" onclick="openLightbox(0)">
+    <img src="images/image2.png" alt="Technical Skills">
+    <div class="gallery-overlay">
+      <div class="gallery-overlay-text">
+        <div class="tag">Skills</div>
+        <p>Technical Expertise</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gallery-item" data-category="achievements" onclick="openLightbox(1)">
+    <img src="images/image3.png" alt="Education">
+    <div class="gallery-overlay">
+      <div class="gallery-overlay-text">
+        <div class="tag">Education</div>
+        <p>Academic Journey</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gallery-item" data-category="activities" onclick="openLightbox(2)">
+    <img src="images/image6.png" alt="Swimming">
+    <div class="gallery-overlay">
+      <div class="gallery-overlay-text">
+        <div class="tag">Sports</div>
+        <p>Swimming Competitions</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gallery-item" data-category="skills" onclick="openLightbox(3)">
+    <img src="images/image11.png" alt="MERN Stack">
+    <div class="gallery-overlay">
+      <div class="gallery-overlay-text">
+        <div class="tag">Tech</div>
+        <p>MERN Stack & Python</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gallery-item" data-category="achievements" onclick="openLightbox(4)">
+    <img src="images/image12.png" alt="Certifications">
+    <div class="gallery-overlay">
+      <div class="gallery-overlay-text">
+        <div class="tag">Certificates</div>
+        <p>Certified Courses</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gallery-item" data-category="activities" onclick="openLightbox(5)">
+    <img src="images/image13.png" alt="Volleyball">
+    <div class="gallery-overlay">
+      <div class="gallery-overlay-text">
+        <div class="tag">Sports</div>
+        <p>Inter-college Volleyball</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gallery-item" data-category="activities" onclick="openLightbox(6)">
+    <img src="images/image14.png" alt="Piano">
+    <div class="gallery-overlay">
+      <div class="gallery-overlay-text">
+        <div class="tag">Music</div>
+        <p>Piano Class</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gallery-item" data-category="skills" onclick="openLightbox(7)">
+    <img src="images/image10.png" alt="Digital Marketing">
+    <div class="gallery-overlay">
+      <div class="gallery-overlay-text">
+        <div class="tag">Courses</div>
+        <p>Digital Marketing</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gallery-item" data-category="achievements" onclick="openLightbox(8)">
+    <img src="images/image5.png" alt="Excel Skills">
+    <div class="gallery-overlay">
+      <div class="gallery-overlay-text">
+        <div class="tag">Skills</div>
+        <p>Advanced Excel</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FEATURED STRIP -->
+<div class="featured-strip">
+  <div class="featured-cell">
+    <img src="images/image8.png" alt="Profile">
+    <div class="featured-cell-label">
+      <span class="sub">Featured</span>
+      Computer Engineering
+    </div>
+  </div>
+  <div class="featured-cell">
+    <img src="images/image9.png" alt="Skills">
+    <div class="featured-cell-label">
+      <span class="sub">Featured</span>
+      Tech Portfolio
+    </div>
+  </div>
+  <div class="featured-cell">
+    <img src="images/image4.png" alt="Activities">
+    <div class="featured-cell-label">
+      <span class="sub">Featured</span>
+      Extracurriculars
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <button class="lb-prev" onclick="changeLightbox(-1)">&#8592;</button>
+  <img id="lightbox-img" src="" alt="">
+  <button class="lb-next" onclick="changeLightbox(1)">&#8594;</button>
+</div>
+
+<footer>
+  <p>© 2024 Kanksha Mhatre &nbsp;·&nbsp; <a href="contact.html">Get in touch</a></p>
+</footer>
+
+<script>
+  const galleryImages = [
+    'images/image2.png','images/image3.png','images/image6.png',
+    'images/image11.png','images/image12.png','images/image13.png',
+    'images/image14.png','images/image10.png','images/image5.png'
+  ];
+  let currentIndex = 0;
+
+  function openLightbox(index) {
+    currentIndex = index;
+    document.getElementById('lightbox-img').src = galleryImages[index];
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function changeLightbox(dir) {
+    currentIndex = (currentIndex + dir + galleryImages.length) % galleryImages.length;
+    document.getElementById('lightbox-img').src = galleryImages[currentIndex];
+  }
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === this) closeLightbox();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') changeLightbox(-1);
+    if (e.key === 'ArrowRight') changeLightbox(1);
+  });
+
+  function filterGallery(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      if (cat === 'all' || item.dataset.category === cat) {
+        item.style.display = 'block';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanksha Mhatre | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0f0e0d;
+      --cream: #f5f0e8;
+      --blush: #e8c4b8;
+      --terracotta: #c4614a;
+      --sage: #7a9e8e;
+      --gold: #c9a84c;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(245,240,232,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(196,97,74,0.15);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 900;
+      color: var(--terracotta);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; text-decoration: none;
+      color: var(--ink); position: relative; padding-bottom: 3px;
+      transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px; background: var(--terracotta);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-links a:hover, .nav-links a.active { color: var(--terracotta); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 4rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -10%; right: -5%;
+      width: 55%; height: 120%;
+      background: radial-gradient(ellipse at center, var(--blush) 0%, transparent 70%);
+      opacity: 0.5;
+    }
+    .hero-text { position: relative; z-index: 2; }
+    .hero-eyebrow {
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--terracotta);
+      margin-bottom: 1.2rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: inline-block;
+      width: 2.5rem; height: 1px; background: var(--terracotta);
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 900; line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+    h1 span { color: var(--terracotta); font-style: italic; }
+    .hero-desc {
+      font-size: 1.05rem; font-weight: 300; line-height: 1.8;
+      color: #555; max-width: 480px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-details {
+      display: flex; flex-direction: column; gap: 0.6rem;
+      margin-bottom: 2.5rem;
+    }
+    .hero-detail-item {
+      display: flex; align-items: center; gap: 0.8rem;
+      font-size: 0.9rem;
+    }
+    .hero-detail-item .label {
+      font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--terracotta);
+      min-width: 60px;
+    }
+    .hero-detail-item .value { color: var(--ink); font-weight: 400; }
+
+    .cta-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 0.85rem 2.2rem;
+      font-size: 0.82rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; text-decoration: none;
+      border-radius: 3px; transition: all 0.3s; cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--terracotta); color: white;
+      border: 2px solid var(--terracotta);
+    }
+    .btn-primary:hover { background: transparent; color: var(--terracotta); }
+    .btn-outline {
+      background: transparent; color: var(--ink);
+      border: 2px solid var(--ink);
+    }
+    .btn-outline:hover { background: var(--ink); color: var(--cream); }
+
+    /* HERO IMAGE SIDE */
+    .hero-visual {
+      position: relative; z-index: 2;
+      display: flex; justify-content: center; align-items: center;
+    }
+    .hero-card {
+      background: white;
+      border-radius: 4px;
+      padding: 2rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.05);
+      max-width: 360px; width: 100%;
+      transform: rotate(-2deg);
+      position: relative;
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      border: 1px solid rgba(196,97,74,0.12);
+      border-radius: 4px;
+    }
+    .profile-img-wrap {
+      width: 160px; height: 160px; border-radius: 50%;
+      overflow: hidden; margin: 0 auto 1.2rem;
+      border: 4px solid var(--blush);
+    }
+    .profile-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; text-align: center;
+      margin-bottom: 0.3rem;
+    }
+    .hero-card p { text-align: center; color: #777; font-size: 0.85rem; margin-bottom: 1.2rem; }
+    .card-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; }
+    .chip {
+      font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 0.3rem 0.75rem; border-radius: 50px;
+      background: var(--blush); color: var(--terracotta); font-weight: 500;
+    }
+
+    /* STATS BAR */
+    .stats-bar {
+      background: var(--ink); color: white;
+      padding: 2.5rem 4rem;
+      display: flex; gap: 4rem; justify-content: center;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem; font-weight: 900;
+      color: var(--gold);
+    }
+    .stat-label {
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(255,255,255,0.6); margin-top: 0.3rem;
+    }
+
+    /* INTERESTS */
+    .interests {
+      padding: 5rem 4rem;
+      text-align: center;
+    }
+    .section-label {
+      font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--terracotta); margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem; font-weight: 900; margin-bottom: 3rem;
+    }
+    .interests-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+      max-width: 900px; margin: 0 auto;
+    }
+    .interest-card {
+      background: white; border-radius: 4px; padding: 2rem 1.5rem;
+      text-align: center; border: 1px solid rgba(0,0,0,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .interest-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+    }
+    .interest-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .interest-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; margin-bottom: 0.4rem;
+    }
+    .interest-card p { font-size: 0.82rem; color: #888; line-height: 1.5; }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink); color: rgba(255,255,255,0.5);
+      text-align: center; padding: 1.5rem;
+      font-size: 0.8rem;
+    }
+    footer a { color: var(--terracotta); text-decoration: none; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-text > * {
+      animation: fadeUp 0.7s ease forwards;
+      opacity: 0;
+    }
+    .hero-eyebrow { animation-delay: 0.1s; }
+    h1 { animation-delay: 0.25s; }
+    .hero-desc { animation-delay: 0.4s; }
+    .hero-details { animation-delay: 0.55s; }
+    .cta-group { animation-delay: 0.7s; }
+    .hero-card { animation: fadeUp 0.9s 0.3s ease forwards; opacity: 0; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">KM</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Portfolio</div>
+    <h1>Kanksha<br><span>Mhatre</span></h1>
+    <p class="hero-desc">A passionate Computer Engineering student skilled in full-stack development, AI/ML, and creative problem solving.</p>
+    <div class="hero-details">
+      <div class="hero-detail-item">
+        <span class="label">Branch</span>
+        <span class="value">Computer Engineering</span>
+      </div>
+      <div class="hero-detail-item">
+        <span class="label">College</span>
+        <span class="value">K J Somaiya Polytechnic</span>
+      </div>
+      <div class="hero-detail-item">
+        <span class="label">Year</span>
+        <span class="value">First Year Diploma (2023–2026)</span>
+      </div>
+    </div>
+    <div class="cta-group">
+      <a href="about.html" class="btn btn-primary">View About</a>
+      <a href="contact.html" class="btn btn-outline">Contact Me</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="profile-img-wrap">
+        <img src="images/image1.png" alt="Kanksha Mhatre">
+      </div>
+      <h3>Kanksha Mhatre</h3>
+      <p>Computer Engineering Student</p>
+      <div class="card-chips">
+        <span class="chip">MERN Stack</span>
+        <span class="chip">Python</span>
+        <span class="chip">AI &amp; ML</span>
+        <span class="chip">Figma</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">92%</div>
+    <div class="stat-label">SSC Score</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">3+</div>
+    <div class="stat-label">Certifications</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">6+</div>
+    <div class="stat-label">Tech Skills</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Languages</div>
+  </div>
+</div>
+
+<section class="interests">
+  <div class="section-label">What I Do</div>
+  <h2 class="section-title">Beyond the Classroom</h2>
+  <div class="interests-grid">
+    <div class="interest-card">
+      <div class="interest-icon">🏊</div>
+      <h4>Swimming</h4>
+      <p>Competed in various swimming competitions, showcasing discipline and athleticism.</p>
+    </div>
+    <div class="interest-card">
+      <div class="interest-icon">🏐</div>
+      <h4>Volleyball</h4>
+      <p>Participated in inter-college volleyball and dodgeball competitions.</p>
+    </div>
+    <div class="interest-card">
+      <div class="interest-icon">🎹</div>
+      <h4>Piano</h4>
+      <p>Attends piano class every weekend, nurturing creativity and musical discipline.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2024 Kanksha Mhatre &nbsp;·&nbsp; <a href="contact.html">Get in touch</a></p>
+</footer>
+
+</body>
+</html>
